@@ -22,6 +22,8 @@ public class Storage {
             if (Objects.equals(p.getID(), ID)) {
                 System.out.println("* Товар с ID " + ID + " и именем " + p.getName() + " удалён со склада.");
                 products.remove(p);
+            } else {
+                System.out.println("*! Товар с ID " + ID + " не найден.");
             }
         }
     }
@@ -31,9 +33,11 @@ public class Storage {
         for (Product p : products) {
             if (p.getID().equals(ID)) {
                 int newQuantity = p.getQuantity() + quantity;
-                System.out.println("* Товар (" + p.getQuantity() + " штук) пополнен на " + quantity + " штук.");
+                System.out.println("* Товар " + p.getName() + " (" + p.getQuantity() + " штук) пополнен на " + quantity + " штук.");
                 System.out.println("* Текущее количество: " + newQuantity + " штук.");
                 p.setQuantity(newQuantity);
+            } else {
+                System.out.println("*! Товар с ID " + ID + " не найден.");
             }
         }
     }
@@ -43,9 +47,16 @@ public class Storage {
         for (Product p : products) {
             if (p.getID().equals(ID)) {
                 int newQuantity = p.getQuantity() - quantity;
-                System.out.println("* Товар (" + p.getQuantity() + " штук) убран на " + quantity + " штук.");
-                System.out.println("* Текущее количество: " + newQuantity + " штук.");
-                p.setQuantity(newQuantity);
+                if (newQuantity >= 0) {
+                    System.out.println("* Товар " + p.getName() + " (" + p.getQuantity() + " штук) убран на " + quantity + " штук.");
+                    System.out.println("* Текущее количество: " + newQuantity + " штук.");
+                    p.setQuantity(newQuantity);
+                } else {
+                    System.out.println("*! Недостаточно товаров на складе.");
+                    System.out.println("* Текущее количество: " + p.getQuantity() + " штук.");
+                }
+            } else {
+                System.out.println("*! Товар с ID " + ID + " не найден.");
             }
         }
     }
