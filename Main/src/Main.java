@@ -1,5 +1,15 @@
 void main() {
     Scanner sc = new Scanner(System.in);
+    System.out.println("""
+            * Складской учёт товаров
+            Доступные команды:
+            > CREATE <имя> <категория> <цена> <количество> — добавить товар
+            > DELETE <ID> — удалить товар
+            > LIST FULL — показать все товары
+            > LIST CATEGORY <категория> — показать все товары одной категории
+            > TEST <n> — заполнить склад n-числом случайных товаров (для разработчиков)
+            > EXIT — выход"""
+    );
     while (sc.hasNextLine()) {
         String line = sc.nextLine().trim();
         if (line.isEmpty()) {
@@ -32,6 +42,31 @@ void main() {
             case "REMOVE" -> {
                 try {
                     Storage.remove(Long.parseLong(parts[1]), Integer.parseInt(parts[2]));
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+            case "INFO" -> {
+                try {
+                    Storage.info(Long.parseLong(parts[1]));
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+            case "TEST" -> {
+                try {
+                    Storage.test(Integer.parseInt(parts[1]));
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+            case "LIST" -> {
+                try {
+                    if (parts[1].equals("FULL")) {
+                        Storage.listFull();
+                    } else if (parts[1].equals("CATEGORY")) {
+                        Storage.listCategory(parts[2]);
+                    }
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
                 }
