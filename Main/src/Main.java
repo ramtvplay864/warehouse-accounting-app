@@ -1,3 +1,31 @@
 void main() {
-
+    Scanner sc = new Scanner(System.in);
+    while(sc.hasNextLine()) {
+        String line = sc.nextLine().trim();
+        if (line.isEmpty()) {
+            continue;
+        }
+        String[] parts = line.split("\\s+");
+        String command = parts[0];
+        switch (command) {
+            case "CREATE" -> {
+                
+            }
+            case "EXIT" -> {
+                System.out.println("* Программа завершена.");
+                System.exit(0);
+            }
+            default -> System.out.println("*! Введите правильную команду.");
+        }
+    }
 }
+
+/*
+case "BOOK" -> {
+                try {
+                    Seat.book(parts[1], Integer.parseInt(parts[2]), Integer.parseInt(parts[3]));
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+ */
