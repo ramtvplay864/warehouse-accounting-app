@@ -44,13 +44,3 @@ void main() {
         }
     }
 }
-
-/*
-case "BOOK" -> {
-                try {
-                    Seat.book(parts[1], Integer.parseInt(parts[2]), Integer.parseInt(parts[3]));
-                } catch (Exception e) {
-                    System.out.println(e.getMessage());
-                }
-            }
- */
