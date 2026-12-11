@@ -5,16 +5,20 @@ import java.util.Random;
 public class Storage {
     private static final ArrayList<Product> products = new ArrayList<>(); // Склад с товарами
 
-    // CREATE
-    public static void create(String name, String category, double price, int quantity) {
-        Product p = new Product(name, category, price, quantity);
-        products.add(p);
-        System.out.println("* Товар добавлен на склад. Характеристики:");
+    private static void lineInfo(Product p) {
         System.out.println("> ID: " + p.getID());
         System.out.println("> Имя: " + p.getName());
         System.out.println("> Категория: " + p.getCategory());
         System.out.println("> Цена: " + p.getPrice() + " руб.");
         System.out.println("> Количество: " + p.getQuantity());
+    }
+
+    // CREATE
+    public static void create(String name, String category, double price, int quantity) {
+        Product p = new Product(name, category, price, quantity);
+        products.add(p);
+        System.out.println("* Товар добавлен на склад. Характеристики:");
+        lineInfo(p);
     }
 
     // DELETE
@@ -67,11 +71,7 @@ public class Storage {
         for (Product p : products) {
             if (p.getID().equals(ID)) {
                 System.out.println("* Характеристики товара:");
-                System.out.println("> ID: " + p.getID());
-                System.out.println("> Имя: " + p.getName());
-                System.out.println("> Категория: " + p.getCategory());
-                System.out.println("> Цена: " + p.getPrice() + " руб.");
-                System.out.println("> Количество: " + p.getQuantity());
+                lineInfo(p);
             } else {
                 System.out.println("*! Товар с ID " + ID + " не найден.");
             }
