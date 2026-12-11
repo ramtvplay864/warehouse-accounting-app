@@ -11,7 +11,7 @@ public class Product {
         this.ID = genID++; // Присваивание уникального идентификатора
         this.name = name;
         this.category = category;
-        this.price = price;
+        this.price = Math.round(price * 100.0) / 100.0;
         this.quantity = quantity;
     }
 
@@ -42,7 +42,7 @@ public class Product {
     }
 
     public void setPrice(double price) {
-        this.price = price;
+        this.price = Math.round(price * 100.0) / 100.0;
     }
 
     public int getQuantity() {
